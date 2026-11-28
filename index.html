@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pêche Pop</title>
+<meta name="description" content="Pêche Pop, un jeu web open source d'OpenGamingStudio : un tap pour ferrer, attrape des poissons de plus en plus rares dans la zone verte.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1f9fd6">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="font-sans bg-water text-ink">
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
+  <header class="flex items-center justify-between gap-2">
+    <h1 class="text-3xl font-bold leading-none">Pêche Pop</h1>
+    <p class="chip" id="chip-coins">
+      <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#ffc21a" stroke="#0f1f2e" stroke-width="3"/><path d="M12 7v10" stroke="#0f1f2e" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="sr-only">Pièces :</span><span id="coins">0</span>
+    </p>
+  </header>
+
+  <main class="flex flex-col gap-4">
+    <section class="card flex flex-col gap-3" aria-labelledby="h-peche">
+      <h2 id="h-peche" class="sr-only">Pêche</h2>
+      <p id="status" class="min-h-[3.5rem] text-center text-xl font-semibold leading-tight">Lance ta ligne !</p>
+      <svg id="scene" class="block w-full rounded-xl border-[3px] border-ink" viewBox="0 0 320 170" role="img" aria-label="Scène de pêche : un poisson nage sous le flotteur"></svg>
+      <svg id="gauge" class="block w-full" viewBox="0 0 300 44" role="img" aria-label="Jauge : touche quand le curseur est dans la zone verte"></svg>
+      <button id="act" type="button" class="btn btn-sun w-full text-2xl">Lancer la ligne</button>
+    </section>
+
+    <section class="card flex flex-col gap-3" aria-labelledby="h-shop">
+      <h2 id="h-shop" class="text-2xl font-bold">Améliorations</h2>
+      <ul id="shop" class="flex flex-col gap-3"></ul>
+    </section>
+
+    <section class="card flex flex-col gap-3" aria-labelledby="h-book">
+      <h2 id="h-book" class="text-2xl font-bold">Carnet de pêche</h2>
+      <p id="stats" class="text-base"></p>
+      <ul id="book" class="grid grid-cols-3 gap-2"></ul>
+    </section>
+  </main>
+
+  <footer class="card flex flex-col gap-3">
+    <h2 class="text-2xl font-bold">Réglages</h2>
+    <label class="opt"><input id="opt-calm" type="checkbox" class="opt-box"> <span>Curseur lent (2× moins vite)</span></label>
+    <label class="opt"><input id="opt-sound" type="checkbox" class="opt-box"> <span>Sons</span></label>
+    <p class="text-sm">Pêche Pop est un jeu libre (MIT) d'<a class="underline" href="https://github.com/OpenGamingStudio/peche-pop" rel="noopener">OpenGamingStudio</a>. Ta partie est sauvegardée dans ce navigateur.</p>
+  </footer>
+</div>
+</body>
+</html>

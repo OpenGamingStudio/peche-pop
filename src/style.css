@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/fredoka-latin-wght-normal.woff2") format("woff2");
+}
+
+/* Identité Pêche Pop : aplats vifs, contour encre 3 px, ombre dure. Aucun dégradé. */
+@theme {
+  --color-*: initial;
+  --color-ink: #0f1f2e;
+  --color-water: #1f9fd6;
+  --color-deep: #0e6fa3;
+  --color-sky: #bdeeff;
+  --color-sand: #ffe9b0;
+  --color-sun: #ffc21a;
+  --color-coral: #ff6b5a;
+  --color-leaf: #7bd35b;
+  --color-white: #ffffff;
+  --font-sans: "Fredoka", ui-rounded, sans-serif;
+  --shadow-hard: 4px 4px 0 #0f1f2e;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  :focus-visible { outline: 4px solid #0f1f2e; outline-offset: 3px; box-shadow: 0 0 0 7px #ffffff; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border-[3px] border-ink bg-sand p-4 shadow-hard; }
+  .chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border-[3px] border-ink bg-white px-4 text-xl font-bold shadow-hard; }
+  .btn { @apply inline-flex min-h-14 min-w-11 items-center justify-center rounded-2xl border-[3px] border-ink px-5 py-2 font-bold shadow-hard transition-transform duration-100 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none; }
+  .btn-sun { @apply bg-sun text-ink; }
+  .btn-leaf { @apply bg-leaf text-ink; }
+  .btn[aria-disabled="true"] { @apply border-[#4a5a68] bg-white text-[#3d4b57] shadow-none; }
+  .opt { @apply flex min-h-11 items-center gap-3 text-lg font-medium; }
+  .opt-box { @apply h-7 w-7 shrink-0 accent-deep; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bob { animation: bob 1.8s ease-in-out infinite; }
+  .pop { animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  @keyframes pop { from { transform: scale(0.6); } to { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
